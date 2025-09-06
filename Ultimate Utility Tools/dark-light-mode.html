@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dark/Light Mode Toggle Page</title>
+  <style>
+    body.light-mode {
+      background-color: #fff;
+      color: #111;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode {
+      background-color: #000;
+      color: #fafafa;
+      transition: background 0.3s, color 0.3s;
+    }
+    #theme-toggle {
+      margin: 2rem auto;
+      display: block;
+      padding: 0.75rem 2rem;
+      border-radius: 30px;
+      border: none;
+      background: #eee;
+      color: #222;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode #theme-toggle {
+      background: #222;
+      color: #fafafa;
+    }
+    .content {
+      max-width: 600px;
+      margin: auto;
+      padding: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle">Switch to Dark Mode</button>
+  <div class="content">
+    <h1>Welcome to Dark/Light Mode Demo Page</h1>
+    <p>This page shows how to toggle between dark and light modes on a separate page.</p>
+  </div>
+  <script>
+    const toggleButton = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    function setMode(dark) {
+      if (dark) {
+        body.classList.add('dark-mode');
+        body.classList.remove('light-mode');
+        toggleButton.textContent = 'Switch to Light Mode';
+      } else {
+        body.classList.add('light-mode');
+        body.classList.remove('dark-mode');
+        toggleButton.textContent = 'Switch to Dark Mode';
+      }
+    }
+
+    toggleButton.addEventListener('click', () => {
+      const dark = !body.classList.contains('dark-mode');
+      setMode(dark);
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+
+    // On page load, set saved mode or default to light
+    const savedTheme = localStorage.getItem('theme');
+    setMode(savedTheme === 'dark');
+  </script>
+</body>
+</html>
